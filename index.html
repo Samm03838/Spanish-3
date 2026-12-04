@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Español Trainer</title>
+<style>
+:root{--navy:#172d46;--blue:#4169e1;--ink:#172033;--muted:#68758a;--line:#e5eaf1;--bg:#f5f7fb;--green:#16845b;--red:#c44747;--card:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+button,input,textarea,select{font:inherit}button{cursor:pointer;border:0;border-radius:12px;padding:11px 15px;font-weight:650;transition:.15s}button:disabled{opacity:.45;cursor:not-allowed}
+.app{max-width:1100px;margin:auto;padding:28px 20px 60px}.hero{background:linear-gradient(125deg,#172d46,#294d75);color:white;padding:25px 28px;border-radius:22px;display:flex;align-items:center;justify-content:space-between;gap:20px;box-shadow:0 12px 30px #1b36521c}
+.brand{display:flex;align-items:center;gap:13px}.logo{width:48px;height:48px;border-radius:15px;background:#ffffff20;display:grid;place-items:center;font-size:25px}.hero h1{font-size:25px;margin:0}.hero p{margin:3px 0 0;color:#d6e3f2}.pill{background:#ffffff20;color:white;border-radius:999px;padding:7px 12px;font-size:12px;font-weight:700}
+.tabs{display:flex;gap:8px;margin:22px 0;flex-wrap:wrap}.tab{background:transparent;color:var(--muted)}.tab.active{background:#e8edff;color:#2949b8}
+.panel{display:none}.panel.active{display:block}.grid{display:grid;grid-template-columns:1.05fr .95fr;gap:18px}.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:21px;box-shadow:0 4px 16px #20344b08}.card h2{font-size:18px;margin:0 0 5px}.sub{color:var(--muted);font-size:13px;margin:0 0 17px}
+.drop{border:1.5px dashed #b9c6d8;border-radius:15px;padding:25px 16px;text-align:center;background:#fafcff}.drop .big{font-size:30px}.drop strong{display:block;margin:6px 0}.drop p{font-size:12px;color:var(--muted);margin:0 0 12px}
+.primary{background:var(--blue);color:white}.secondary{background:#edf1f7;color:#26354b}.success{background:#e5f5ee;color:#126b4a}.danger{background:#fff0f0;color:#a63838}.full{width:100%}
+label{display:block;font-size:13px;font-weight:650;margin:12px 0 6px}input,textarea,select{width:100%;border:1px solid #dce3ed;border-radius:11px;padding:11px 12px;background:white;color:var(--ink);outline:none}input:focus,textarea:focus,select:focus{border-color:#7690ed;box-shadow:0 0 0 3px #4169e11a}textarea{min-height:105px;resize:vertical}
+.row{display:flex;gap:9px;align-items:center}.row>*{flex:1}.wordlist{margin-top:15px;display:grid;gap:8px}.word{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;border:1px solid var(--line);border-radius:12px}.word small{display:block;color:var(--muted)}.word button{padding:6px 9px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:17px}.stat{background:#f6f8fc;border-radius:13px;padding:13px}.stat b{font-size:22px;display:block}.stat span{font-size:12px;color:var(--muted)}
+.quizbox{max-width:650px;margin:0 auto;text-align:center}.progress{height:7px;background:#edf0f5;border-radius:20px;overflow:hidden;margin:15px 0 23px}.progress div{height:100%;background:var(--blue);width:0;transition:.2s}.direction{font-size:11px;letter-spacing:.09em;color:var(--muted);font-weight:800}.prompt{font-size:clamp(30px,6vw,46px);font-weight:800;margin:12px 0 22px;letter-spacing:-.03em}.answer{font-size:18px;text-align:center;padding:15px}.feedback{margin:14px 0;padding:13px;border-radius:12px;display:none;text-align:left}.feedback.good{display:block;background:#e9f7f0;color:#126b4a}.feedback.bad{display:block;background:#fff0f0;color:#a63838}.muted{color:var(--muted)}.hidden{display:none!important}.notice{padding:11px 13px;background:#fff8e7;color:#77561b;border-radius:11px;font-size:12px;margin-top:12px}.empty{text-align:center;padding:35px 15px;color:var(--muted)}.listhead{display:flex;justify-content:space-between;gap:12px;align-items:center}.tag{font-size:11px;padding:4px 8px;border-radius:999px;background:#fff0e7;color:#a45a25}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.hero{align-items:flex-start;flex-direction:column}.app{padding:16px 13px 40px}.card{padding:17px}.stats{gap:7px}.stat{padding:10px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="hero">
+ <div class="brand"><div class="logo">¿</div><div><h1>Español Trainer</h1><p>Your vocabulary. Your pace. Your progress.</p></div></div>
+ <span class="pill">PERSONAL STUDY SPACE</span>
+</header>
+<nav class="tabs">
+ <button class="tab active" data-tab="library">My vocabulary</button>
+ <button class="tab" data-tab="study">Study</button>
+ <button class="tab" data-tab="missed">Missed words</button>
+</nav>
+
+<section id="library" class="panel active">
+ <div class="grid">
+  <div class="card">
+   <h2>Import from a photo</h2><p class="sub">Upload a clear picture of your vocabulary sheet. You can review the words OCR finds before saving.</p>
+   <div class="drop"><div class="big">📷</div><strong>Choose a vocabulary photo</strong><p>JPG, PNG or WebP · Image text recognition runs in your browser</p><input id="photo" type="file" accept="image/*"></div>
+   <div id="ocrStatus" class="notice hidden"></div>
+   <div id="ocrReview" class="hidden">
+    <label>Review recognized words (one pair per line: Spanish — English)</label>
+    <textarea id="ocrText" placeholder="hola — hello&#10;la casa — the house"></textarea>
+    <button id="saveOcr" class="primary full" style="margin-top:9px">Add recognized words</button>
+   </div>
+   <div class="notice">Tip: Printed, well-lit sheets work best. OCR may confuse columns or accents, so check the results.</div>
+  </div>
+  <div class="card">
+   <h2>Add words manually</h2><p class="sub">Enter one pair at a time, or paste a whole list.</p>
+   <label>Spanish</label><input id="spanish" placeholder="e.g. aprovechar">
+   <label>English</label><input id="english" placeholder="e.g. to take advantage of">
+   <button id="addOne" class="primary full" style="margin-top:12px">Add word</button>
+   <div style="height:1px;background:var(--line);margin:19px 0"></div>
+   <label>Or paste a vocabulary list</label>
+   <textarea id="bulk" placeholder="aprovechar — to take advantage of&#10;lograr — to achieve&#10;la meta — the goal"></textarea>
+   <button id="addBulk" class="secondary full" style="margin-top:9px">Import pasted list</button>
+  </div>
+ </div>
+ <div class="card" style="margin-top:18px">
+  <div class="listhead"><div><h2>Saved vocabulary</h2><p class="sub" style="margin-bottom:0">Your lists stay saved in this browser on this device.</p></div><button id="clearAll" class="danger">Clear list</button></div>
+  <div class="stats"><div class="stat"><b id="wordCount">0</b><span>Total words</span></div><div class="stat"><b id="masteredCount">0</b><span>Practiced correctly</span></div><div class="stat"><b id="missedCount">0</b><span>Need review</span></div></div>
+  <div class="row"><input id="listName" placeholder="List name (e.g. Chapter 5)"><button id="rename" class="secondary" style="flex:0 0 auto">Rename list</button></div>
+  <div id="words" class="wordlist"><div class="empty">Add your first vocabulary words to get started.</div></div>
+ </div>
+</section>
+
+<section id="study" class="panel">
+ <div class="card quizbox">
+  <h2>Typing practice</h2><p class="sub">Recall the word, type it yourself, then check your answer.</p>
+  <div class="row" style="text-align:left">
+   <div><label>Direction</label><select id="direction"><option value="en-es">English → Spanish</option><option value="es-en">Spanish → English</option></select></div>
+   <div><label>Question set</label><select id="quizSet"><option value="all">All vocabulary</option><option value="missed">Missed words only</option></select></div>
+  </div>
+  <div id="quizArea" class="hidden">
+   <div class="progress"><div id="bar"></div></div>
+   <div class="direction" id="directionLabel">TRANSLATE INTO SPANISH</div>
+   <div class="prompt" id="prompt">Ready?</div>
+   <input id="typed" class="answer" autocomplete="off" placeholder="Type your answer here">
+   <div id="feedback" class="feedback"></div>
+   <div class="row" style="margin-top:13px"><button id="check" class="primary">Check answer</button><button id="next" class="secondary" disabled>Next word →</button></div>
+   <p class="muted" id="counter" style="font-size:12px;margin-top:15px"></p>
+  </div>
+  <div id="quizEmpty" class="empty">Add vocabulary first, then start a quiz.</div>
+  <button id="start" class="primary full">Start practice</button>
+  <div id="results" class="hidden"></div>
+ </div>
+</section>
+
+<section id="missed" class="panel">
+ <div class="card">
+  <div class="listhead"><div><h2>Words to review</h2><p class="sub">Words you have answered incorrectly appear here.</p></div><button id="practiceMissed" class="primary">Practice missed</button></div>
+  <div id="missedWords" class="wordlist"><div class="empty">No missed words yet. Keep practicing!</div></div>
+ </div>
+</section>
+<p class="muted" style="text-align:center;font-size:12px;margin-top:22px">Español Trainer · Free personal study tool · Data is stored locally in this browser</p>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+<script>
+const KEY='espanolTrainer_v1';
+let state=JSON.parse(localStorage.getItem(KEY)||'null')||{name:'My vocabulary',words:[]};
+let queue=[],index=0,answered=false,correct=0,wrong=0;
+const $=id=>document.getElementById(id);
+function save(){localStorage.setItem(KEY,JSON.stringify(state));render()}
+function clean(s){return s.trim().toLocaleLowerCase().replace(/[¿?¡!.,;:]/g,'').replace(/\s+/g,' ')}
+function addPair(es,en){es=es.trim();en=en.trim();if(!es||!en)return false;if(state.words.some(w=>clean(w.es)===clean(es)&&clean(w.en)===clean(en)))return false;state.words.push({id:Date.now()+Math.random(),es,en,miss:0,correct:0});return true}
+function parseLines(txt){let added=0;for(const line of txt.split(/\n/)){let s=line.trim();if(!s)continue;let parts=s.split(/\s*(?:—|–|;|\t|\s-\s|\s\|\s)\s*/);if(parts.length<2){let m=s.match(/^(.+?)\s{2,}(.+)$/);if(m)parts=[m[1],m[2]]}if(parts.length>=2&&addPair(parts[0],parts.slice(1).join(' — ')))added++}return added}
+function render(){
+ $('wordCount').textContent=state.words.length;$('masteredCount').textContent=state.words.filter(w=>w.correct>0&&w.miss===0).length;$('missedCount').textContent=state.words.filter(w=>w.miss>0).length;
+ $('listName').value=state.name;
+ $('words').innerHTML=state.words.length?state.words.map(w=>`<div class="word"><div><strong>${esc(w.es)}</strong><small>${esc(w.en)}</small></div><div class="row" style="flex:0 0 auto"><span class="tag">${w.miss?'Missed '+w.miss+'×':'Ready'}</span><button class="secondary" data-del="${w.id}" aria-label="Delete word">✕</button></div></div>`).join(''):'<div class="empty">Add your first vocabulary words to get started.</div>';
+ const miss=state.words.filter(w=>w.miss>0);
+ $('missedWords').innerHTML=miss.length?miss.map(w=>`<div class="word"><div><strong>${esc(w.es)}</strong><small>${esc(w.en)}</small></div><span class="tag">Missed ${w.miss}×</span></div>`).join(''):'<div class="empty">No missed words yet. Keep practicing!</div>';
+ $('quizEmpty').classList.toggle('hidden',state.words.length>0);$('start').disabled=!state.words.length;
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('active',x.id===b.dataset.tab))});
+$('addOne').onclick=()=>{if(addPair($('spanish').value,$('english').value)){ $('spanish').value='';$('english').value='';save()}else alert('Enter both translations. Duplicate pairs are skipped.')};
+$('addBulk').onclick=()=>{let n=parseLines($('bulk').value);$('bulk').value='';save();alert(n+' word pair(s) added. Use Spanish — English on each line.')};
+$('rename').onclick=()=>{state.name=$('listName').value.trim()||'My vocabulary';save()};
+$('clearAll').onclick=()=>{if(confirm('Delete all vocabulary words in this list?')){state.words=[];save()}};
+$('words').onclick=e=>{let b=e.target.closest('[data-del]');if(b){state.words=state.words.filter(w=>String(w.id)!==b.dataset.del);save()}};
+$('photo').onchange=async e=>{
+ const file=e.target.files[0];if(!file)return;
+ $('ocrStatus').classList.remove('hidden');$('ocrReview').classList.add('hidden');$('ocrStatus').textContent='Reading your photo… this may take a minute. Keep this page open.';
+ try{
+  if(!window.Tesseract)throw new Error('OCR library did not load. Check your internet connection and refresh.');
+  const result=await Tesseract.recognize(file,'spa+eng',{logger:m=>{if(m.status==='recognizing text')$('ocrStatus').textContent='Reading photo… '+Math.round((m.progress||0)*100)+'%'}});
+  $('ocrText').value=result.data.text.split('\n').map(x=>x.trim()).filter(Boolean).join('\n');
+  $('ocrReview').classList.remove('hidden');$('ocrStatus').textContent='Text recognized. Check the pairs and format each line as Spanish — English, then add them.';
+ }catch(err){$('ocrStatus').textContent='Could not read the image: '+err.message}
+};
+$('saveOcr').onclick=()=>{let n=parseLines($('ocrText').value);save();$('ocrStatus').textContent=n+' word pair(s) added. Check your saved list for accuracy.';$('ocrReview').classList.add('hidden')};
+function startQuiz(onlyMissed=false){
+ const pool=state.words.filter(w=>!onlyMissed||w.miss>0);
+ if(!pool.length){alert(onlyMissed?'You have no missed words to practice yet.':'Add vocabulary first.');return}
+ queue=[...pool].sort(()=>Math.random()-.5);index=0;correct=0;wrong=0;answered=false;$('results').classList.add('hidden');$('quizArea').classList.remove('hidden');$('quizEmpty').classList.add('hidden');showQuestion();
+ document.querySelector('[data-tab="study"]').click();
+}
+function showQuestion(){
+ const w=queue[index],dir=$('direction').value;$('directionLabel').textContent=dir==='en-es'?'TRANSLATE INTO SPANISH':'TRANSLATE INTO ENGLISH';$('prompt').textContent=dir==='en-es'?w.en:w.es;
+ $('typed').value='';$('typed').disabled=false;$('feedback').className='feedback';$('feedback').textContent='';$('check').disabled=false;$('next').disabled=true;$('next').textContent=index===queue.length-1?'See results':'Next word →';
+ $('bar').style.width=(index/queue.length*100)+'%';$('counter').textContent=`Word ${index+1} of ${queue.length}`;answered=false;$('typed').focus();
+}
+function checkAnswer(){
+ if(answered)return;const w=queue[index],dir=$('direction').value,expected=dir==='en-es'?w.es:w.en,typed=$('typed').value.trim();
+ if(!typed){$('feedback').className='feedback bad';$('feedback').textContent='Type an answer first.';return}
+ answered=true;const box=$('feedback');$('typed').disabled=true;$('check').disabled=true;$('next').disabled=false;
+ if(clean(typed)===clean(expected)){correct++;w.correct++;box.className='feedback good';box.textContent='✓ Correct! '+expected}
+ else{wrong++;w.miss++;box.className='feedback bad';box.textContent='Not quite. Correct answer: '+expected}
+ save();
+}
+$('check').onclick=checkAnswer;$('typed').addEventListener('keydown',e=>{if(e.key==='Enter'){if(!answered)checkAnswer();else nextQuestion()}});
+function nextQuestion(){if(!answered)return;if(index<queue.length-1){index++;showQuestion()}else finish()}
+$('next').onclick=nextQuestion;
+function finish(){$('quizArea').classList.add('hidden');$('results').classList.remove('hidden');$('results').innerHTML=`<div class="stats" style="margin-top:20px"><div class="stat"><b>${correct}</b><span>Correct</span></div><div class="stat"><b>${wrong}</b><span>To review</span></div><div class="stat"><b>${Math.round(correct/queue.length*100)}%</b><span>Score</span></div></div><h2>Practice complete!</h2><p class="sub">Your missed words have been added to the review list.</p><button class="primary full" id="again">Practice again</button>`;$('again').onclick=()=>startQuiz(false)}
+$('start').onclick=()=>startQuiz($('quizSet').value==='missed');$('practiceMissed').onclick=()=>startQuiz(true);
+$('direction').onchange=()=>{if(queue.length&&$('quizArea').classList.contains('hidden')===false)showQuestion()};
+render();
+</script>
+</body></html>
